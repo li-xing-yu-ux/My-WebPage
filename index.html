@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ODYSSEY | Changsha Night Plan</title>
+<link href="https://fonts.font.im/css?family=Anton|Rokkitt:100|Teko" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+    <script src="script.js"></script>
+    <header class="header">
+        <nav class="header-navigation">
+        <a class="logo" href="#hero">ODYSSEY</a>
+        <ul class="main-navigation">
+            <li><a href="#scenes">Nightlife</a></li>
+            <li><a href="#interests">Interests</a></li>
+            <li><a href="#missions">Night Missions</a></li>
+            <li class="main-navigation__item">
+                <button class="login-button" type="button">Log in</button>
+            </li>
+        </ul>
+        <button class="mobile-menu" type="button" aria-label="Menu">☰</button>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="hero" id="hero">
+            <button class="hero-image hero-video-trigger" type="button" aria-label="Watch the Changsha night video" aria-haspopup="dialog"
+                aria-controls="night-video-dialog">
+                <img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790183006/image1.webp" alt="Changsha skyline at night" alt="Changsha skyline at night">
+                <span class="hero-image-overlay" aria-hidden="true">
+                <span>WATCH THE NIGHT ↗</span>
+                </span>
+            </button>
+            <dialog class="night-video-dialog" id="night-video-dialog" aria-label="Changsha night video">
+                <form method="dialog" class="video-toolbar">
+                    <button class="video-close" type="submit" aria-label="Close video" autofocus>×</button>
+                </form>
+                <video id="night-video" controls playsinline preload="none">
+                    <source src="video/changsha-night.mp4" type="video/mp4">
+                    Your browser does not support video playback.
+                </video>
+                <p class="video-status" role="status" hidden></p>   
+            </dialog>
+            <a class="start-link" href="#welcome">GET START</a>
+            <ul class="hero-bottom">
+                <li>
+                <p class="hero-caption">Changsha, Hunan / After dark</p>
+                </li>
+                <li class="hero-menu" aria-hidden="true">☰</li>
+            </ul>
+        </section>
+
+        <section class="welcome" id="welcome">
+        <article class="ticket">
+            <h2>Welcome to<br>ODYSSEY</h2>
+            <p>Here we embark on an adventure through Changsha.<br>
+            Follow our guide and experience the city's unique charm.<br>
+            Find what you love.<br>Let's start a new journey together.</p>
+        </article>
+        </section>
+
+        <section class="divider">
+            <ul class="section-divider" aria-hidden="true">
+                <li>
+                    <span>MORE EXPLORING</span>
+                    <span>MORE EXPLORING</span>
+                    <span>MORE EXPLORING</span>
+                </li>
+
+                <li>
+                    <span>MORE EXPLORING</span>
+                    <span>MORE EXPLORING</span>
+                    <span>MORE EXPLORING</span>
+        </li>
+            </ul>
+        </section>
+
+        <section class="nightlife" id="scenes">
+        <h2>Nightlife</h2>
+        <ul class="wide-photos">
+            <li><img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182916/image_104.webp" alt="Illuminated buildings and a boat on the river"></li>
+            <li><img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182931/image_106.webp" alt="Blue and gold reflections in the rain"></li>
+        </ul>
+        <ul class="photo-columns">
+            <li>
+            <ul class="photo-list">
+                <li><img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182953/image_109.webp" alt="Red lights on riverside buildings"></li>
+                <li><img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182975/image_112.webp" alt="Warm orange light on a rainy night"></li>
+                <li><img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182983/image_113.webp" alt="A cat in a glowing alley"></li>
+            </ul>
+            </li>
+            <li>
+            <ul class="photo-list">
+                <li><img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182938/image_107.webp" alt="Colourful lights on wet pavement"></li>
+                <li class="crop-photo"><img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182944/image_108.webp" alt="Friends beside blue water"></li>
+                <li><img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182998/image_116.webp" alt="Street signs and stairways"></li>
+            </ul>
+            </li>
+            <li>
+            <ul class="photo-list">
+                <li><img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182959/image_110.webp" alt="A red umbrella at night"></li>
+                <li><img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182968/image_111.webp" alt="Golden light reflected on paving stones"></li>
+                <li><img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182991/image_114.webp" alt="The IFS building after dark"></li>
+            </ul>
+            </li>
+        </ul>
+        </section>
+
+        <section class="interests" id="interests">
+        <h2>Choose your<br>kind of love</h2>
+
+        <ul class="interest-cards">
+            <li>
+            <button class="interest-card" type="button"
+                    data-route="photo" aria-label="Photography"
+                    aria-pressed="false">
+                <span class="card-inner">
+                <span class="card-back">
+                    <img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182879/Frame_13.webp"
+                    alt="Start tonight’s adventure your way.">
+                </span>
+
+                <span class="card-front" hidden>
+                    <small>01 / CAPTURE</small>
+                    <strong>PHOTOGRAPHY</strong>
+                    <span>Chase the lights. Keep the moment.</span>
+                </span>
+                </span>
+            </button>
+            <h3>PHOTOGRAPHY</h3>
+            </li>
+
+            <li>
+            <button class="interest-card" type="button"
+                    data-route="music" aria-label="Music"
+                    aria-pressed="false">
+                <span class="card-inner">
+                <span class="card-back">
+                    <img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182879/Frame_13.webp"
+                    alt="Start tonight’s adventure your way.">
+                </span>
+
+                <span class="card-front" hidden>
+                    <small>02 / LISTEN</small>
+                    <strong>MUSIC</strong>
+                    <span>Find the sound of your night.</span>
+                </span>
+                </span>
+            </button>
+            <h3>MUSIC</h3>
+            </li>
+
+            <li>
+            <button class="interest-card" type="button"
+                    data-route="food" aria-label="Local bites"
+                    aria-pressed="false">
+                <span class="card-inner">
+                <span class="card-back">
+                    <img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182879/Frame_13.webp"
+                    alt="Start tonight’s adventure your way.">
+                </span>
+
+                <span class="card-front" hidden>
+                    <small>03 / TASTE</small>
+                    <strong>LOCAL BITES</strong>
+                    <span>Discover your favourite local flavour.</span>
+                </span>
+                </span>
+            </button>
+            <h3>LOCAL BITES</h3>
+            </li>
+
+            <li>
+            <button class="interest-card" type="button"
+                    data-route="play" aria-label="City play"
+                    aria-pressed="false">
+                <span class="card-inner">
+                <span class="card-back">
+                    <img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182879/Frame_13.webp"
+                    alt="Start tonight’s adventure your way.">
+                </span>
+
+                <span class="card-front" hidden>
+                    <small>04 / EXPLORE</small>
+                    <strong>CITY PLAY</strong>
+                    <span>Take a turn. Find something new.</span>
+                </span>
+                </span>
+            </button>
+            <h3>CITY PLAY</h3>
+            </li>
+        </ul>
+        </section>
+
+        <p class="night-transition">
+        YOUR PICK. YOUR NIGHT.
+        <span aria-hidden="true">↓</span>
+        </p>
+
+        <section class="night-missions" id="missions"
+        aria-labelledby="mission-title">
+        <div class="mission-heading">
+            <p>CHANGSHA / AFTER DARK</p>
+            <h2 id="mission-title">LET THE NIGHT BEGIN.</h2>
+            <p id="route-status">PHOTOGRAPHY / CHASE THE LIGHT</p>
+        </div>
+
+        <ol class="mission-list">
+            <li class="mission-step reveal">
+            <article>
+                <time datetime="18:30">18:30</time>
+                <h3>XIANGJIANG RIVERSIDE</h3>
+                <p>
+                Capture the river, bridges and changing evening sky.
+                Start your night with a wider view.
+                </p>
+            </article>
+            </li>
+
+            <li class="mission-step reveal">
+            <article>
+                <time datetime="19:30">19:30</time>
+                <h3>DU FU JIANG GE</h3>
+                <p>
+                Frame the illuminated pavilion from the riverside.
+                Look for reflections on the water.
+                </p>
+            </article>
+            </li>
+
+            <li class="mission-step reveal">
+            <article>
+                <time datetime="20:30">20:30</time>
+                <h3>TAIPING OLD STREET</h3>
+                <p>
+                Find glowing signs and small shopfront details.
+                Keep a few everyday moments.
+                </p>
+            </article>
+            </li>
+
+            <li class="mission-step reveal">
+            <article>
+                <time datetime="21:30">21:30</time>
+                <h3>WUYI SQUARE</h3>
+                <p>
+                Finish with bright lights and the city's energy.
+                Take one last photo to remember tonight.
+                </p>
+            </article>
+            </li>
+        </ol>
+
+        </section>  
+    </main>
+
+    <footer class="site-footer">
+    <section class="footer-contact" aria-labelledby="footer-title">
+        <h2 id="footer-title">WHAT’S<br>THE NEXT</h2>
+        <button class="contact-button" type="button">
+        CONTACT ME
+        </button>
+    </section>
+
+    <ul class="footer-strip" aria-hidden="true">
+        <li>ODYSSEY</li>
+        <li>ODYSSEY</li>
+        <li>ODYSSEY</li>
+        <li>ODYSSEY</li>
+        <li>ODYSSEY</li>
+    </ul>
+</footer>
+</body>
+</html>
