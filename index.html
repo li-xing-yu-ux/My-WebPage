@@ -10,9 +10,6 @@
 </head>
 
 <body id="top">
-    <script src="route-data.js" defer></script>
-    <script src="vendor/matter.min.js" defer></script>
-    <script src="script.js" defer></script>
     <header class="header">
         <nav class="header-navigation">
         <a class="logo" href="#hero">ODYSSEY</a>
@@ -21,34 +18,32 @@
             <li><a href="#interests">Interests</a></li>
             <li><a href="#missions">Night Missions</a></li>
             <li class="main-navigation__item">
-                <button class="login-button" type="button">Log in</button>
+                <a class="login-button" href="#footer">Log in</a>
             </li>
         </ul>
-        <button data-more aria-controls="more-panel" class="mobile-menu" type="button" aria-label="Menu">☰</button>
+        <a data-more href="#more-panel" class="mobile-menu" aria-label="Menu">☰</a>
         </nav>
     </header>
 
     <main class="main">
         <div class="intro-pages">
         <section class="hero" id="hero">
-            <button class="hero-image hero-video-trigger" type="button" aria-label="Watch the Changsha night video" aria-haspopup="dialog"
-                aria-controls="night-video-dialog">
+            <a class="hero-image hero-video-trigger" href="#night-video-dialog" aria-label="Watch the Changsha night video">
                 <img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790183006/image1.webp" alt="Changsha skyline at night">
                 <span class="hero-image-overlay" aria-hidden="true">
                 <span class="hero-video-desktop-label">WATCH THE NIGHT ↗</span>
                 <span class="hero-video-mobile-label">▶ WATCH THE NIGHT</span>
                 </span>
-            </button>
-            <dialog class="night-video-dialog" id="night-video-dialog" aria-label="Changsha night video">
-                <form method="dialog" class="video-toolbar">
-                    <button class="video-close" type="submit" aria-label="Close video" autofocus>×</button>
-                </form>
+            </a>
+            <div class="night-video-dialog" id="night-video-dialog" role="dialog" aria-label="Changsha night video">
+                <div class="video-toolbar">
+                    <a class="video-close" href="#hero" aria-label="Close video">×</a>
+                </div>
                 <video id="night-video" controls playsinline preload="none">
                     <source src="https://res.cloudinary.com/zwdcilnn/video/upload/v1796201212/12%E6%9C%881%E6%97%A5.mp4" type="video/mp4">
                     Your browser does not support video playback.
                 </video>
-                <p class="video-status" role="status" hidden></p>   
-            </dialog>
+            </div>
             <a class="start-link" href="#welcome"><span>GET START</span></a>
             <div class="hero-guide">
                 <p class="hero-location">Changsha, Hunan / After Dark</p>
@@ -59,7 +54,7 @@
                 <li>
                 <p class="hero-caption">Changsha, Hunan / After dark</p>
                 </li>
-                <li class="hero-menu"><button type="button" data-more aria-label="More" aria-controls="more-panel">☰</button></li>
+                <li class="hero-menu"><a data-more href="#more-panel" aria-label="More">☰</a></li>
             </ul>
         </section>
 
@@ -90,15 +85,6 @@
         </section>
 
         <section class="nightlife" id="scenes">
-        <button class="nightlife-switch" type="button" role="switch"
-                aria-checked="true" aria-label="Nightlife dark background"
-                aria-controls="scenes" title="Turn dark background off">
-            <span class="nightlife-rocker" aria-hidden="true">
-                <span class="rocker-moon"><i></i></span>
-                <span class="rocker-sun"><i></i></span>
-            </span>
-            <span class="nightlife-switch-state" aria-hidden="true">ON</span>
-        </button>
         <h2>Nightlife</h2>
         <ul class="wide-photos">
             <li><img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182916/image_104.webp" alt="Illuminated buildings and a boat on the river"></li>
@@ -134,9 +120,8 @@
 
         <ul class="interest-cards">
             <li>
-            <button class="interest-card" type="button"
-                    data-route="photo" aria-label="Photography"
-                    aria-pressed="false">
+            <a class="interest-card" href="route.html"
+                    data-route="photo" aria-label="Photography">
                 <span class="card-inner">
                 <span class="card-back">
                     <img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182879/Frame_13.webp"
@@ -150,14 +135,13 @@
                     <span class="card-task">Find a reflection. Capture the night.</span>
                 </span>
                 </span>
-            </button>
+            </a>
             <h3>PHOTOGRAPHY</h3>
             </li>
 
             <li>
-            <button class="interest-card" type="button"
-                    data-route="music" aria-label="Music"
-                    aria-pressed="false">
+            <a class="interest-card" href="route-music.html"
+                    data-route="music" aria-label="Music">
                 <span class="card-inner">
                 <span class="card-back">
                     <img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182879/Frame_13.webp"
@@ -171,14 +155,13 @@
                     <span class="card-task">Close your eyes. Find the city rhythm.</span>
                 </span>
                 </span>
-            </button>
+            </a>
             <h3>MUSIC</h3>
             </li>
 
             <li>
-            <button class="interest-card" type="button"
-                    data-route="food" aria-label="Local bites"
-                    aria-pressed="false">
+            <a class="interest-card" href="route-food.html"
+                    data-route="food" aria-label="Local bites">
                 <span class="card-inner">
                 <span class="card-back">
                     <img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182879/Frame_13.webp"
@@ -192,14 +175,13 @@
                     <span class="card-task">Follow the aroma. Try a local bite.</span>
                 </span>
                 </span>
-            </button>
+            </a>
             <h3>LOCAL BITES</h3>
             </li>
 
             <li>
-            <button class="interest-card" type="button"
-                    data-route="play" aria-label="City play"
-                    aria-pressed="false">
+            <a class="interest-card" href="route-play.html"
+                    data-route="play" aria-label="City play">
                 <span class="card-inner">
                 <span class="card-back">
                     <img src="https://res.cloudinary.com/zwdcilnn/image/upload/v1790182879/Frame_13.webp"
@@ -213,7 +195,7 @@
                     <span class="card-task">Take a new turn. Discover a hidden street.</span>
                 </span>
                 </span>
-            </button>
+            </a>
             <h3>CITY PLAY</h3>
             </li>
         </ul>
@@ -235,8 +217,6 @@
             <p id="route-status">PHOTOGRAPHY / 摄影夜游</p>
         </div>
 
-        <canvas class="mission-mobile-road" aria-hidden="true"></canvas>
-        <img class="mission-skateboard" src="img/odyssey-skateboard.png" width="160" height="480" alt="" aria-hidden="true">
         <ol class="mission-list">
             <li class="mission-step reveal">
             <article>
@@ -289,9 +269,9 @@
     <footer class="site-footer" id="footer">
     <section class="footer-contact" aria-labelledby="footer-title">
         <h2 id="footer-title">WHAT’S<br>THE NEXT</h2>
-        <button class="contact-button" type="button" aria-haspopup="dialog" aria-controls="contact-page">
+        <a class="contact-button" href="#contact-page">
         CONTACT ME
-        </button>
+        </a>
     </section>
 
     <ul class="footer-strip" aria-hidden="true">
@@ -302,8 +282,9 @@
         <li>ODYSSEY</li>
     </ul>
 </footer>
-<button class="floating-menu" data-more aria-label="Open menu" aria-controls="more-panel" aria-haspopup="dialog" type="button">MENU</button>
-<dialog id="contact-page" aria-labelledby="contact-page-title">
+<a class="floating-menu" data-more href="#more-panel" aria-label="Open menu">MENU</a>
+
+<div id="contact-page" class="contact-page" role="dialog" aria-labelledby="contact-page-title">
     <section class="contact-page-hero">
         <div class="contact-stickers" aria-hidden="true">
             <span class="contact-sticker contact-sticker--yellow">ODYSSEY</span>
@@ -323,7 +304,7 @@
         </div>
         <header class="contact-page-nav">
             <a class="contact-page-logo" href="#hero">ODYSSEY</a>
-            <button class="contact-page-back" type="button" autofocus>BACK</button>
+            <a class="contact-page-back" href="#footer">BACK</a>
         </header>
         <div class="contact-page-title-wrap">
             <h2 id="contact-page-title"><span>CONTACT</span> <span>ME</span></h2>
@@ -351,25 +332,12 @@
         </div>
         
     </section>
-</dialog>
-<dialog id="place-photo-dialog" aria-labelledby="place-photo-title">
-    <header class="place-photo-header">
-        <div><h2 id="place-photo-title"></h2><p id="place-photo-name" lang="zh-CN"></p></div>
-        <form method="dialog"><button type="submit" class="place-photo-close" aria-label="Close photos" autofocus>×</button></form>
-    </header>
-    <figure class="place-photo-figure">
-        <p id="place-photo-status" role="status">Loading photo…</p>
-        <img id="place-photo-image" alt="" hidden referrerpolicy="no-referrer">
-        <figcaption id="place-photo-caption"></figcaption>
-    </figure>
-    <p id="place-photo-description"></p>
-    <p id="place-photo-translation" lang="zh-CN"></p>
-    <a id="place-photo-source" target="_blank" rel="noopener noreferrer"></a>
-</dialog>
-<dialog id="more-panel" aria-labelledby="more-title">
-    <form method="dialog">
-        <button aria-label="Close menu" type="submit">×</button>
-    </form>
+</div>
+
+<div id="more-panel" class="more-panel" role="dialog" aria-labelledby="more-title">
+    <div class="more-close-row">
+        <a class="more-close" href="#top" aria-label="Close menu">×</a>
+    </div>
     <h2 id="more-title">MORE</h2>
     <nav aria-label="Explore Changsha">
         <a href="#top">Home</a>
@@ -379,6 +347,6 @@
         <a href="#footer">Footer</a>
     </nav>
     <div class="more-trail" aria-hidden="true"></div>
-</dialog>
+</div>
 </body>
 </html>

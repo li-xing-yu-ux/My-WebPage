@@ -3,14 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ODYSSEY | Your Night Route</title>
+    <title>ODYSSEY | PHOTOGRAPHY</title>
     <link href="https://fonts.font.im/css?family=Anton|Teko" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="route.css">
-    <script src="route-data.js" defer></script>
-    <script src="route.js" defer></script>
 </head>
-<body class="route-page">
+<body class="route-page" data-route="photo">
     <header class="route-header">
         <a class="route-logo" href="index.html#hero">ODYSSEY</a>
         <a class="route-back" href="index.html#interests">CHOOSE AGAIN</a>
@@ -18,41 +16,75 @@
     <main class="route-main">
         <section class="route-intro" aria-labelledby="route-title">
             <div>
-                <p class="route-category" id="route-category"></p>
-                <h1 id="route-title">YOUR NIGHT STARTS HERE.</h1>
-                <p class="route-description" id="route-intro"></p>
-                <p class="route-translation" id="route-translation" lang="zh-CN"></p>
-                <p class="route-timing" id="route-timing">18:30 — 21:30 · 4 STOPS</p>
+                <p class="route-category">PHOTOGRAPHY / 摄影夜游</p>
+                <h1 id="route-title">FROM SUNSET TO NEON.</h1>
+                <p class="route-description">Four stops, four frames. Tell the story of Changsha after dark.</p>
+                <p class="route-translation" lang="zh-CN">四个地点，四张照片，拍出你眼里长沙入夜的过程。</p>
+                <p class="route-timing">18:30 — 21:30 · 4 STOPS</p>
             </div>
             <div class="route-art" aria-hidden="true"></div>
         </section>
         <nav class="route-tabs" aria-label="Choose a night route">
-            <a href="route.html?type=photo">PHOTOGRAPHY</a>
-            <a href="route.html?type=music">MUSIC</a>
-            <a href="route.html?type=food">LOCAL BITES</a>
-            <a href="route.html?type=play">CITY PLAY</a>
+            <a href="route.html" aria-current="page">PHOTOGRAPHY</a>
+            <a href="route-music.html">MUSIC</a>
+            <a href="route-food.html">LOCAL BITES</a>
+            <a href="route-play.html">CITY PLAY</a>
         </nav>
-        <ol class="route-stops" id="route-stops" aria-label="Your night stops"></ol>
-        <template id="route-stop-template">
+        <ol class="route-stops" aria-label="Your night stops">
             <li>
                 <article class="route-ticket">
                     <div class="route-ticket-copy">
-                        <time></time>
-                        <h2></h2>
-                        <p class="route-place" lang="zh-CN"></p>
-                        <p class="route-task"></p>
-                        <p class="route-task-translation" lang="zh-CN"></p>
+                        <time datetime="18:30">18:30</time>
+                        <h2>XIANGJIANG RIVERSIDE</h2>
+                        <p class="route-place" lang="zh-CN">湘江风光带</p>
+                        <p class="route-task">Start wide. Frame the river, the skyline and a little of the evening sky.</p>
+                        <p class="route-task-translation" lang="zh-CN">第一张拍远景，把湘江、天际线和一小片傍晚的天空收进画面。</p>
                     </div>
                     <div class="route-art" aria-hidden="true"></div>
                 </article>
             </li>
-        </template>
+            <li>
+                <article class="route-ticket">
+                    <div class="route-ticket-copy">
+                        <time datetime="19:30">19:30</time>
+                        <h2>DU FU PAVILION</h2>
+                        <p class="route-place" lang="zh-CN">杜甫江阁</p>
+                        <p class="route-task">Turn toward the water. Catch the pavilion and its reflection in one frame.</p>
+                        <p class="route-task-translation" lang="zh-CN">把镜头转向水面，让江阁和它的倒影在一张照片里相遇。</p>
+                    </div>
+                    <div class="route-art" aria-hidden="true"></div>
+                </article>
+            </li>
+            <li>
+                <article class="route-ticket">
+                    <div class="route-ticket-copy">
+                        <time datetime="20:30">20:30</time>
+                        <h2>XIHU ROAD</h2>
+                        <p class="route-place" lang="zh-CN">西湖路</p>
+                        <p class="route-task">Find a patch of streetlight. Frame the edge where light meets shadow.</p>
+                        <p class="route-task-translation" lang="zh-CN">找一处路灯照亮的角落，拍下光影交接的线条。</p>
+                    </div>
+                    <div class="route-art" aria-hidden="true"></div>
+                </article>
+            </li>
+            <li>
+                <article class="route-ticket">
+                    <div class="route-ticket-copy">
+                        <time datetime="21:30">21:30</time>
+                        <h2>HUANGXING SOUTH ROAD</h2>
+                        <p class="route-place" lang="zh-CN">黄兴南路步行街</p>
+                        <p class="route-task">Let the crowd blur beneath a bright sign. Make movement your final frame.</p>
+                        <p class="route-task-translation" lang="zh-CN">找一块明亮的招牌，让走过的人群在镜头里微微拖影，用流动感收尾。</p>
+                    </div>
+                    <div class="route-art" aria-hidden="true"></div>
+                </article>
+            </li>
+        </ol>
         <p class="route-note">Suggested evening timings. Adjust for daylight, walking pace and current opening hours.<br><span lang="zh-CN">时间为夜游建议，可根据天色、步行速度和当天开放情况调整。</span></p>
         <footer class="route-footer">
             <h2>ANOTHER KIND OF NIGHT?</h2>
             <a class="route-back" href="index.html#interests">PICK ANOTHER CARD</a>
         </footer>
     </main>
-    <noscript><p class="route-note">Enable JavaScript to view your selected route. <a href="index.html#interests">Return to the cards.</a></p></noscript>
 </body>
 </html>

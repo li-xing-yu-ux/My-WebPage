@@ -2431,3 +2431,93 @@ body:has(#contact-page[open]) { overflow: hidden; }
     .has-mobile-road .mission-list { padding-bottom: max(60px, 18svh); }
     .mission-skateboard { width: 29px; }
 }
+
+/* ==========================================================================
+   纯 CSS 交互层（页面已不再加载任何 JavaScript）
+   视频弹窗 / MORE 菜单 / CONTACT 页 用 :target 打开，链接关闭
+   ========================================================================== */
+
+/* 视频弹窗 */
+.night-video-dialog { display: none; }
+.night-video-dialog:target {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    width: min(960px, 92vw);
+    max-width: 92vw;
+    height: fit-content;
+    max-height: 92vh;
+    margin: auto;
+    overflow: auto;
+}
+.night-video-dialog:target::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(0, 0, 0, 0.85);
+}
+.video-close {
+    display: inline-grid;
+    place-items: center;
+    text-decoration: none;
+    line-height: 1;
+}
+
+/* MORE 菜单 */
+.more-panel { display: none; }
+.more-panel:target { display: block; }
+.more-close-row { display: flex; justify-content: flex-end; }
+.more-close {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0 0 3px;
+    border: 2px solid #100a20;
+    border-radius: 50%;
+    background: #f443c4;
+    color: #100a20;
+    box-shadow: 4px 4px 0 #35aff4;
+    font: 700 32px/1 Arial, sans-serif;
+    text-decoration: none;
+}
+
+/* CONTACT 页 */
+.contact-page { display: none; }
+.contact-page:target { display: block; }
+.contact-page-back { display: inline-block; text-decoration: none; }
+
+/* 原来是按钮，现在改成链接：补齐链接默认样式 */
+.interest-card,
+.login-button,
+.mobile-menu,
+.hero-menu a { text-decoration: none; }
+.interest-card { color: inherit; }
+.mobile-menu { display: inline-flex; align-items: center; justify-content: center; }
+.hero-menu a { color: inherit; font: inherit; }
+
+/* 打开浮层时将背景锁定，避免滚动穿透 */
+body:has(#contact-page:target),
+body:has(#more-panel:target),
+body:has(.night-video-dialog:target) { overflow: hidden; }
+
+/* 联系页贴纸：用 CSS 动画代替原来的物理引擎 */
+@keyframes sticker-drop {
+    from { transform: translateX(-50%) translateY(-70vh) rotate(var(--sticker-start-tilt)); opacity: 0; }
+    to   { transform: translateX(-50%) rotate(var(--sticker-tilt)); opacity: 1; }
+}
+.contact-page:target .contact-sticker {
+    animation: sticker-drop 0.9s cubic-bezier(0.2, 0.75, 0.3, 1.15) both;
+    animation-delay: var(--sticker-delay, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+    .contact-page:target .contact-sticker { animation: none; }
+}
+/* MORE 菜单原来是 <dialog>，改成 div 后需要自己定位成右侧抽屉 */
+.more-panel:target {
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 400;
+}
