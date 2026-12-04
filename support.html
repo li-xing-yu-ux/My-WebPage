@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#4600ff">
+    <title>赞助 ODYSSEY</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            min-height: 100svh;
+            display: grid;
+            grid-template-rows: auto 1fr;
+            margin: 0;
+            padding: clamp(16px, 5vw, 48px);
+            background: #4600ff;
+            color: #17101d;
+            font-family: system-ui, "Microsoft YaHei", sans-serif;
+        }
+        header { width: min(100%, 740px); margin-inline: auto; }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            color: #fffdf5;
+            font-size: .95rem;
+            font-weight: 800;
+            text-underline-offset: .22em;
+        }
+        .back-link:focus-visible { outline: 3px solid #fff146; outline-offset: 4px; }
+        main { display: grid; place-items: center; padding: 22px 0 18px; }
+        .support-ticket {
+            width: min(100%, 490px);
+            padding: clamp(18px, 5vw, 38px);
+            border: 3px solid #17101d;
+            border-radius: 22px;
+            background: #fffdf5;
+            box-shadow: 7px 8px 0 #f443c4;
+            text-align: center;
+        }
+        h1 {
+            margin: 0 0 18px;
+            padding: 12px 5px;
+            border: 2px solid #17101d;
+            border-radius: 12px;
+            background: #fff146;
+            font-size: clamp(1.65rem, 6.2vw, 2.55rem);
+            font-weight: 900;
+            line-height: 1.2;
+        }
+        p { margin: 0; font-size: 1rem; line-height: 1.7; }
+        p + p { margin-top: 4px; }
+        figure {
+            margin: 22px 0 0;
+            padding-top: 20px;
+            border-top: 2px dashed #17101d;
+        }
+        .payment-code {
+            display: block;
+            width: min(100%, 272px);
+            height: auto;
+            margin-inline: auto;
+            padding: 24px;
+            background: white;
+        }
+        figcaption { margin-top: 8px; color: #4600ff; font-size: .9rem; font-weight: 800; }
+    </style>
+</head>
+<body>
+    <header><a class="back-link" href="./index.html#footer">返回 ODYSSEY</a></header>
+    <main>
+        <article class="support-ticket" aria-labelledby="support-title">
+            <h1 id="support-title">赛博乞讨营业中。</h1>
+            <p>有钱的捧个钱场，有空的捧个人场。</p>
+            <p>能逛到这里，已经很给面子了。</p>
+            <figure>
+                <img class="payment-code" src="img/odyssey-wechat-payment.jpg" width="533" height="531" alt="微信收款二维码">
+                <figcaption>微信收款码</figcaption>
+            </figure>
+        </article>
+    </main>
+</body>
+</html>

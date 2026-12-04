@@ -1,0 +1,55 @@
+.route-page { background: #4600ff; color: #fffdf5; }
+.route-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 5%; border-bottom: 1px solid #ffffff60; }
+.route-logo { font: 42px/1 'Anton', sans-serif; color: #fffdf5; text-decoration: none; }
+.route-back, .view-route {
+    display: inline-block; padding: 14px 20px; border: 2px solid #111; border-radius: 12px;
+    background: #f443c4; color: #fffdf5; box-shadow: 6px 6px 0 #35aff4;
+    font: 800 15px/1.2 Arial, sans-serif; text-decoration: none; text-align: center;
+}
+.route-back:hover, .view-route:hover { background: #35aff4; box-shadow: 6px 6px 0 #f443c4; }
+.route-back:focus-visible, .view-route:focus-visible, .route-tabs a:focus-visible { outline: 3px solid #fff146; outline-offset: 5px; }
+.route-main { max-width: 1240px; margin: 0 auto; padding: 58px 5% 40px; }
+.route-intro { display: grid; grid-template-columns: minmax(0, 1fr) 250px; align-items: center; gap: 40px; }
+.route-category { color: #fff146; font-weight: 700; margin-bottom: 18px; }
+.route-intro h1 { font: italic 900 clamp(38px, 5.5vw, 74px)/1.02 Arial, sans-serif; margin-bottom: 24px; overflow-wrap: break-word; }
+.route-description { max-width: 620px; font-size: 19px; line-height: 1.5; }
+.route-translation { margin-top: 10px; line-height: 1.7; }
+.route-timing { margin-top: 24px; color: #fff146; font-weight: 700; }
+.route-art { width: 100%; aspect-ratio: 312 / 395; background: url('https://res.cloudinary.com/zwdcilnn/image/upload/v1796283450/night-tour-card-art.webp') 3.345% 44.8625% / 464.1026% auto no-repeat; border-radius: 16px; }
+[data-route="music"] .route-art { background-position-x: 34.507%; }
+[data-route="food"] .route-art { background-position-x: 66.021%; }
+[data-route="play"] .route-art { background-position-x: 97.271%; }
+.route-tabs { display: flex; flex-wrap: wrap; gap: 12px; margin: 40px 0; }
+.route-tabs a { color: #fffdf5; padding: 11px 16px; border: 2px solid #fffdf5; border-radius: 30px; font-weight: 700; text-decoration: none; font-size: 14px; }
+.route-tabs a:hover, .route-tabs a[aria-current="page"] { background: #fff146; border-color: #111; color: #111; }
+.route-stops { list-style: none; display: grid; gap: 30px; padding: 32px; margin: 0 -12px; border-radius: 28px; background: #f443c4 url('https://res.cloudinary.com/zwdcilnn/image/upload/v1790182768/6.webp') center / cover; }
+.route-ticket { display: grid; grid-template-columns: minmax(0, 1fr) 180px; align-items: center; gap: 36px; padding: 30px 34px; border: 3px solid #111; border-radius: 22px; background: #fffdf5; color: #111; box-shadow: 8px 8px 0 #4600ff; }
+.route-ticket-copy { min-width: 0; }
+.route-ticket time { display: inline-block; border: 2px solid #111; border-radius: 12px; padding: 4px 15px; background: #fff146; font: 900 40px/1.1 Arial, sans-serif; margin-bottom: 20px; }
+.route-ticket h2 { padding-top: 18px; border-top: 2px dashed #111; font: 900 clamp(22px, 2.5vw, 32px)/1.15 Arial, sans-serif; overflow-wrap: break-word; }
+.route-place { margin-top: 8px; color: #4600ff; font-size: 17px; font-weight: 700; }
+.route-task { margin-top: 18px; line-height: 1.6; font-size: 17px; }
+.route-task-translation { margin-top: 8px; line-height: 1.6; font-size: 15px; color: #514655; }
+.route-note { margin: 26px 0; font-size: 13px; line-height: 1.8; }
+.route-footer { text-align: center; padding: 44px 0 20px; }
+.route-footer h2 { font: italic 900 clamp(26px, 4vw, 46px)/1.1 Arial, sans-serif; margin-bottom: 28px; }
+@media (max-width: 700px) {
+    .route-header { padding: 20px 5%; }
+    .route-logo { font-size: 30px; }
+    .route-back { font-size: 12px; padding: 12px; }
+    .route-main { padding-top: 34px; }
+    .route-intro { grid-template-columns: minmax(0, 1fr) 85px; gap: 12px; }
+    .route-intro h1 { font-size: clamp(30px, 8vw, 48px); }
+    .route-category { font-size: 12px; }
+    .route-description { font-size: 16px; }
+    .route-translation { font-size: 14px; }
+    .route-tabs { gap: 8px; margin: 28px 0; }
+    .route-tabs a { padding: 9px 12px; font-size: 12px; }
+    .route-stops { margin: 0; padding: 18px 14px 24px; gap: 24px; border-radius: 18px; }
+    .route-ticket { position: relative; display: block; padding: 20px; border-radius: 16px; box-shadow: 5px 5px 0 #4600ff; }
+    .route-ticket time { font-size: 32px; margin-bottom: 22px; }
+    .route-ticket .route-art { position: absolute; top: 15px; right: 16px; width: 48px; }
+    .route-ticket h2 { font-size: 23px; }
+    .route-task { font-size: 16px; }
+    .route-task-translation { font-size: 14px; }
+}
