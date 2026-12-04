@@ -1734,7 +1734,7 @@ body.video-open {
     clip-path: polygon(50% 0, 63% 36%, 100% 50%, 64% 61%, 50% 100%, 37% 62%, 0 50%, 36% 38%);
 }
 
-#more-panel a {
+#more-panel nav a {
     display: flex;
     align-items: center;
     min-height: 68px;
@@ -1746,7 +1746,7 @@ body.video-open {
     text-decoration: none;
 }
 
-#more-panel a:is(:hover, :focus-visible, :active) {
+#more-panel nav a:is(:hover, :focus-visible, :active) {
     color: #ff76d8;
 }
 
@@ -1809,7 +1809,7 @@ body.video-open {
         height: 25px;
     }
 
-    #more-panel a {
+    #more-panel nav a {
         min-height: 60px;
     }
 
@@ -1819,7 +1819,7 @@ body.video-open {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    #more-panel[open] {
+    #more-panel:target {
         animation: more-enter .25s ease-out;
     }
 }
@@ -1928,7 +1928,7 @@ body.video-open {
 .show-floating-menu :is(.hero-menu, .mobile-menu) { visibility: hidden; }
 .floating-menu:focus-visible { outline: 3px solid #fff146; outline-offset: 3px; }
 /* The rocker stays available while browsing the Nightlife gallery. */
-.nightlife.is-background-off { background-color: transparent; }
+.nightlife:has(.nightlife-toggle:not(:checked)) { background-color: transparent; }
 .nightlife-switch {
     display: none;
     position: fixed;
@@ -1942,7 +1942,7 @@ body.video-open {
     color: #fffdf5;
     cursor: pointer;
 }
-.is-nightlife-visible .nightlife-switch { display: block; }
+
 .nightlife-rocker {
     display: flex;
     width: 100%;
@@ -1964,13 +1964,13 @@ body.video-open {
     background: #4600ff;
     color: #fffdf5;
 }
-.nightlife-switch[aria-checked="true"] .rocker-moon,
-.nightlife-switch[aria-checked="false"] .rocker-sun {
+.nightlife-toggle:checked + .nightlife-switch .rocker-moon,
+.nightlife-toggle:not(:checked) + .nightlife-switch .rocker-sun {
     background: #fff146;
     color: #4600ff;
     box-shadow: inset 0 4px 0 #d3c52e;
 }
-.nightlife-switch[aria-checked="false"] .nightlife-rocker { transform: rotate(3deg); }
+.nightlife-toggle:not(:checked) + .nightlife-switch .nightlife-rocker { transform: rotate(3deg); }
 .rocker-moon i {
     width: 19px;
     height: 19px;
@@ -1992,7 +1992,7 @@ body.video-open {
     font: 800 11px/1 Arial, sans-serif;
     letter-spacing: 2px;
 }
-.nightlife-switch:focus-visible { outline: 3px solid #fffdf5; outline-offset: 8px; }
+.nightlife-toggle:focus-visible + .nightlife-switch { outline: 3px solid #fffdf5; outline-offset: 8px; }
 @media (max-width: 999px) {
     .nightlife { padding-top: 116px; }
 }
@@ -2124,7 +2124,7 @@ body:has(#place-photo-dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
     .mission-step article { transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
 }
-body:has(#contact-page[open]) { overflow: hidden; }
+body:has(#contact-page:target) { overflow: hidden; }
 #contact-page {
     position: fixed;
     inset: 0;
@@ -2387,7 +2387,7 @@ body:has(#contact-page[open]) { overflow: hidden; }
     .contact-telephone { left: 40%; }
 }
 @media (prefers-reduced-motion: no-preference) {
-    #contact-page[open] .contact-telephone { animation: contact-phone-swing 3s ease-in-out infinite; }
+    #contact-page:target .contact-telephone { animation: contact-phone-swing 3s ease-in-out infinite; }
 }
 @keyframes contact-phone-swing { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(8deg); } }
 
@@ -2505,11 +2505,27 @@ body:has(.night-video-dialog:target) { overflow: hidden; }
 
 /* 联系页贴纸：用 CSS 动画代替原来的物理引擎 */
 @keyframes sticker-drop {
-    from { transform: translateX(-50%) translateY(-70vh) rotate(var(--sticker-start-tilt)); opacity: 0; }
-    to   { transform: translateX(-50%) rotate(var(--sticker-tilt)); opacity: 1; }
+    0% {
+        transform: translateX(-50%) translateY(-75dvh) rotate(var(--sticker-start-tilt));
+        opacity: 0;
+        animation-timing-function: ease-in;
+    }
+    9% { opacity: 1; }
+    42%, 74%, 91%, 100% { transform: translateX(-50%) rotate(var(--sticker-tilt)); }
+    42%, 74%, 91% { animation-timing-function: ease-out; }
+    57% {
+        transform: translateX(-50%) translateY(calc(-1 * var(--sticker-bounce))) rotate(calc(var(--sticker-tilt) + 9deg));
+        animation-timing-function: ease-in;
+    }
+    82% {
+        transform: translateX(-50%) translateY(calc(-0.42 * var(--sticker-bounce))) rotate(calc(var(--sticker-tilt) - 5deg));
+        animation-timing-function: ease-in;
+    }
+    95% { transform: translateX(-50%) translateY(-12px) rotate(var(--sticker-tilt)); }
 }
 .contact-page:target .contact-sticker {
-    animation: sticker-drop 0.9s cubic-bezier(0.2, 0.75, 0.3, 1.15) both;
+    --sticker-bounce: clamp(75px, 15dvh, 155px);
+    animation: sticker-drop 1.75s both;
     animation-delay: var(--sticker-delay, 0ms);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2521,3 +2537,258 @@ body:has(.night-video-dialog:target) { overflow: hidden; }
     inset: 0 0 0 auto;
     z-index: 400;
 }
+html { scroll-behavior: smooth; }
+
+.nightlife { position: relative; }
+.nightlife-controls {
+    position: absolute;
+    z-index: 2;
+    inset: 24px auto 24px 3%;
+    width: clamp(90px, 8vw, 125px);
+    pointer-events: none;
+}
+.nightlife-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+}
+.nightlife-controls .nightlife-switch {
+    display: block;
+    position: sticky;
+    top: clamp(24px, 4vh, 46px);
+    left: auto;
+    width: 100%;
+    text-align: center;
+    pointer-events: auto;
+}
+.nightlife-toggle:checked + label .nightlife-switch-state::after { content: "ON"; }
+.nightlife-toggle:not(:checked) + label .nightlife-switch-state::after { content: "OFF"; }
+
+.floating-menu { display: grid; }
+#menu-closed { position: fixed; top: 0; left: 0; }
+.more-scrim { display: none; }
+body:has(#more-panel:target) .more-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 399;
+    background: rgb(19 5 43 / 58%);
+}
+#more-panel .more-close:is(:hover, :focus-visible) { background: #fff146; }
+#contact-page:target { z-index: 410; }
+
+@media (prefers-reduced-motion: no-preference) {
+    #contact-page:target .contact-page-hero { animation: contact-slide-in 520ms cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes contact-slide-in { from { transform: translateY(-100%); } }
+}
+
+@supports (animation-timeline: scroll()) {
+    .floating-menu {
+        animation: show-floating-menu 1ms steps(1, end) both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px 60svh;
+    }
+    @keyframes show-floating-menu {
+        from { visibility: hidden; opacity: 0; }
+        to { visibility: visible; opacity: 1; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .intro-pages > .welcome {
+            animation: welcome-zoom 1ms ease-in-out both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 85%;
+        }
+        @keyframes welcome-zoom { from { transform: scale(.55); } to { transform: scale(1); } }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Route cards and their four pre-rendered itineraries. */
+.mission-picker {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+.mission-route,
+.mission-selection { display: none; }
+#mission-pick-photo:checked ~ #missions [data-mission-route="photo"],
+#mission-pick-music:checked ~ #missions [data-mission-route="music"],
+#mission-pick-food:checked ~ #missions [data-mission-route="food"],
+#mission-pick-play:checked ~ #missions [data-mission-route="play"] { display: block; }
+
+#mission-pick-photo:checked ~ .interests [for="mission-pick-photo"] .card-inner,
+#mission-pick-music:checked ~ .interests [for="mission-pick-music"] .card-inner,
+#mission-pick-food:checked ~ .interests [for="mission-pick-food"] .card-inner,
+#mission-pick-play:checked ~ .interests [for="mission-pick-play"] .card-inner {
+    transform: rotateY(180deg);
+}
+#mission-pick-photo:focus-visible ~ .interests [for="mission-pick-photo"],
+#mission-pick-music:focus-visible ~ .interests [for="mission-pick-music"],
+#mission-pick-food:focus-visible ~ .interests [for="mission-pick-food"],
+#mission-pick-play:focus-visible ~ .interests [for="mission-pick-play"] {
+    outline: 3px solid #e7ff52;
+    outline-offset: 6px;
+}
+#mission-pick-photo:checked ~ .interests [for="mission-pick-photo"] + h3::before,
+#mission-pick-music:checked ~ .interests [for="mission-pick-music"] + h3::before,
+#mission-pick-food:checked ~ .interests [for="mission-pick-food"] + h3::before,
+#mission-pick-play:checked ~ .interests [for="mission-pick-play"] + h3::before {
+    content: "✓ ";
+    color: #fff146;
+}
+.route-choice a {
+    color: #fff146;
+    font-weight: 800;
+    text-underline-offset: .25em;
+}
+.mission-full-link {
+    width: fit-content;
+    margin-top: 12px;
+    color: #111;
+    font-size: 13px;
+    font-weight: 900;
+    text-underline-offset: .2em;
+}
+
+/* The native popover opens a location's photo and closes with Escape. */
+.mission-photo-popover {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: min(1050px, 92vw);
+    max-height: 90dvh;
+    margin: auto;
+    padding: clamp(18px, 2.7vw, 28px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 3px solid #111;
+    border-radius: 24px;
+    background: #fffdf5;
+    color: #111;
+    box-shadow: 9px 10px 0 #4600ff;
+}
+.mission-photo-popover::backdrop { background: #180833d9; }
+.mission-photo-popover .place-photo-close { flex: 0 0 46px; }
+.mission-photo-popover figure { margin: 0; }
+.mission-photo-popover img {
+    display: block;
+    width: 100%;
+    max-height: 56dvh;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #111;
+}
+.mission-photo-popover figcaption {
+    margin-top: 10px;
+    color: #514655;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.mission-photo-name {
+    margin-top: 10px;
+    color: #4600ff;
+    font-weight: 700;
+}
+.mission-photo-task { margin: 18px 0 8px; }
+.mission-photo-source {
+    display: inline-block;
+    margin-top: 18px;
+    color: #4600ff;
+    font-size: 13px;
+    text-underline-offset: 3px;
+}
+body:has(.mission-photo-popover:popover-open) { overflow: hidden; }
+
+/* Follow the route image as it passes behind the middle of the viewport. */
+.night-missions { view-timeline-name: --mission-road; }
+.mission-skateboard-layer {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+}
+.mission-skateboard { display: none; }
+@media (max-width: 999px) {
+    .night-missions::before {
+        left: 18px;
+        width: 34px;
+        border-inline: 2px solid #111;
+        background: repeating-linear-gradient(#fffdf5 0 10px, transparent 10px 24px) center / 3px 100% no-repeat, #4600ff;
+    }
+    .mission-list > .mission-step { position: relative; }
+    .mission-list > .mission-step::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: calc(35px - 65px - 5vw);
+        z-index: 0;
+        width: 22px;
+        height: 22px;
+        transform: translate(-50%, -50%);
+        border: 2px solid #111;
+        border-radius: 50%;
+        background: #e7ff52;
+    }
+}
+@supports (animation-timeline: view()) and (animation-range: cover 1px cover 99%) {
+    @media (prefers-reduced-motion: no-preference) {
+        .mission-skateboard {
+            --skate-width: clamp(64px, 5vw, 74px);
+            --road-art-width: calc(var(--route-height) * .58926);
+            position: sticky;
+            top: 50vh;
+            left: auto;
+            display: block;
+            width: var(--skate-width);
+            margin-inline-start: calc(50% - var(--skate-width) / 2);
+            animation: mission-skate-desktop linear both;
+            animation-timeline: --mission-road;
+            animation-range: cover 50vh cover calc(100% - 50vh);
+        }
+        .mission-step article {
+            animation: mission-stop-highlight linear;
+            animation-timeline: view();
+            animation-range: cover calc(50% - 74px) cover calc(50% + 74px);
+        }
+        @media (max-width: 999px) {
+            .mission-skateboard {
+                --skate-width: 34px;
+                margin-inline-start: calc(35px - var(--skate-width) / 2);
+                animation-name: mission-skate-mobile;
+            }
+        }
+    }
+}
+@keyframes mission-stop-highlight {
+    50% { border-color: #4600ff; box-shadow: 10px 14px 0 #4600ff; transform: translateY(-6px); }
+}
+@keyframes mission-skate-mobile {
+    0%, 100% { opacity: 0; transform: translateY(-50%); }
+    6%, 92% { opacity: 1; transform: translateY(-50%); }
+}
+@keyframes mission-skate-desktop {
+    0% { opacity: 0; transform: translate(calc(var(--road-art-width) * .0475), -50%) rotate(-1deg); }
+    3% { opacity: 1; transform: translate(calc(var(--road-art-width) * .048), -50%) rotate(2deg); }
+    9% { opacity: 1; transform: translate(calc(var(--road-art-width) * .032), -50%) rotate(23deg); }
+    14% { opacity: 1; transform: translate(calc(var(--road-art-width) * -.017), -50%) rotate(34deg); }
+    18.5% { opacity: 1; transform: translate(calc(var(--road-art-width) * -.065), -50%) rotate(17deg) scale(1.48); }
+    22% { opacity: 1; transform: translate(calc(var(--road-art-width) * -.073), -50%) rotate(-4deg); }
+    30% { opacity: 1; transform: translate(calc(var(--road-art-width) * -.009), -50%) rotate(-36deg); }
+    38.4% { opacity: 1; transform: translate(calc(var(--road-art-width) * .069), -50%) rotate(-8deg) scale(1.48); }
+    42% { opacity: 1; transform: translate(calc(var(--road-art-width) * .069), -50%) rotate(13deg); }
+    49% { opacity: 1; transform: translate(calc(var(--road-art-width) * .004), -50%) rotate(33deg); }
+    57.8% { opacity: 1; transform: translate(calc(var(--road-art-width) * -.062), -50%) rotate(8deg) scale(1.48); }
+    61% { opacity: 1; transform: translate(calc(var(--road-art-width) * -.057), -50%) rotate(-18deg); }
+    68% { opacity: 1; transform: translate(calc(var(--road-art-width) * .01), -50%) rotate(-37deg); }
+    78% { opacity: 1; transform: translate(calc(var(--road-art-width) * .076), -50%) rotate(-5deg) scale(1.48); }
+    85% { opacity: 1; transform: translate(calc(var(--road-art-width) * .047), -50%) rotate(27deg); }
+    92% { opacity: 1; transform: translate(calc(var(--road-art-width) * -.022), -50%) rotate(28deg); }
+    100% { opacity: 0; transform: translate(calc(var(--road-art-width) * -.047), -50%) rotate(6deg); }
+}
+
+.interest-card .card-front { color: #111; }

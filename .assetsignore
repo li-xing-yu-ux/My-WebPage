@@ -1,0 +1,23 @@
+# Serve the HTML/CSS site and exactly its referenced local assets.
+/*
+!/index.html
+!/route.html
+!/route-music.html
+!/route-food.html
+!/route-play.html
+!/support.html
+!/style.css
+!/route.css
+!/img/
+/img/*
+!/img/image2.webp
+!/img/image5.png
+!/img/night-tour-card-art.png
+!/img/odyssey-support-qr.svg
+!/img/odyssey-wechat-payment.jpg
+!/img/png1.webp
+!/img/odyssey-skateboard.png
+!/img/1040g2sg327gpidhange05pmqnnh7ebsp1sjbm4o.webp
+!/img/1040g3k83262jfp0k4a705qbtcv2ocv85ct48k28.webp
+!/img/1040g3qo323cdkceimu705npndcmgbp4hjhr90vo.webp
+!/img/1040g3r0321dd39927a0048lregp5anumcs7518g.webp

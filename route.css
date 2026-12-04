@@ -53,3 +53,11 @@
     .route-task { font-size: 16px; }
     .route-task-translation { font-size: 14px; }
 }
+
+.route-photo { margin-top: 20px; }
+.route-photo summary { width: fit-content; color: #4600ff; font-weight: 800; cursor: pointer; }
+.route-photo summary:focus-visible, .route-photo a:focus-visible { outline: 3px solid #4600ff; outline-offset: 4px; }
+.route-photo figure { margin: 12px 0; }
+.route-photo img { display: block; max-width: 100%; max-height: 60vh; height: auto; border-radius: 10px; }
+.route-photo figcaption { margin-top: 8px; font-size: 14px; color: #514655; }
+.route-photo a { color: #4600ff; font-size: 14px; overflow-wrap: anywhere; }
