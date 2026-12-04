@@ -28,7 +28,7 @@ const qrFile = path.join(root, 'img', 'odyssey-support-qr.svg');
 
 const pages = new Set([
     'index.html', 'support.html', 'route.html', 'style.css', 'route.css',
-    'script.js', 'route.js', 'route-data.js'
+    'script.js', 'route.js', 'route-data.js', 'vendor/matter.min.js'
 ]);
 const types = {
     '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',

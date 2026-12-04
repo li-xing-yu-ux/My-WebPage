@@ -321,12 +321,99 @@
     const logo = panel.querySelector('.contact-page-logo');
     let motion;
     let closing = false;
-    const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stickerStage = panel.querySelector('.contact-stickers');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const reduced = () => reducedMotion.matches;
+    const { Bodies, Body, Composite, Engine, Events, Runner } = window.Matter ?? {};
+    let stickerRunner;
+    let stageWidth = 0;
+    let stageHeight = 0;
+
+    function resetStickers() {
+        if (stickerRunner) Runner.stop(stickerRunner);
+        stickerRunner = undefined;
+        stickerStage.classList.remove('is-falling');
+        for (const sticker of stickerStage.children) {
+            sticker.style.removeProperty('transform');
+            sticker.style.removeProperty('visibility');
+        }
+    }
+
+    function dropStickers() {
+        resetStickers();
+        if (reduced() || !Engine) return;
+        stageWidth = stickerStage.clientWidth;
+        stageHeight = stickerStage.clientHeight;
+        if (!stageWidth || !stageHeight) return;
+
+        const edge = Math.max(14, Math.min(stageWidth * .043, 64));
+        const floor = stageHeight - Math.max(17, Math.min(stageWidth * .015, 27));
+        const wall = { isStatic: true, restitution: .42, friction: .48 };
+        const engine = Engine.create({ enableSleeping: true, gravity: { x: 0, y: 1.25, scale: .001 } });
+        Composite.add(engine.world, [
+            Bodies.rectangle(stageWidth / 2, floor + 45, stageWidth, 90, wall),
+            Bodies.rectangle(edge - 40, stageHeight / 2, 80, stageHeight + 400, wall),
+            Bodies.rectangle(stageWidth - edge + 40, stageHeight / 2, 80, stageHeight + 400, wall)
+        ]);
+
+        const visible = Array.from(stickerStage.children).filter(sticker => sticker.offsetWidth);
+        const pieces = visible.map((sticker, index) => {
+            const style = getComputedStyle(sticker);
+            const width = sticker.offsetWidth;
+            const height = sticker.offsetHeight;
+            const angle = parseFloat(style.getPropertyValue('--sticker-start-tilt')) * Math.PI / 180;
+            const radius = Math.hypot(width, height) / 2;
+            const x = Math.max(edge + radius, Math.min(sticker.offsetLeft, stageWidth - edge - radius));
+            const body = Bodies.rectangle(x, -radius - (index % 3) * 16, width, height, {
+                angle, restitution: .68 + (index % 4) * .035,
+                friction: .43, frictionStatic: .54, frictionAir: .009
+            });
+            return { sticker, body, width, height,
+                delay: parseFloat(style.getPropertyValue('--sticker-delay')),
+                direction: index % 2 === 0 ? 1 : -1
+            };
+        }).sort((first, second) => first.delay - second.delay);
+
+        stickerStage.classList.add('is-falling');
+        const runner = Runner.create();
+        stickerRunner = runner;
+        let dropped = 0;
+        Events.on(engine, 'beforeUpdate', ({ timestamp }) => {
+            while (dropped < pieces.length && timestamp >= pieces[dropped].delay) {
+                const { body, sticker, direction } = pieces[dropped++];
+                Body.setVelocity(body, { x: direction * Math.min(3.4, stageWidth / 285), y: 1.4 });
+                Body.setAngularVelocity(body, direction * .025);
+                Composite.add(engine.world, body);
+                sticker.style.visibility = 'visible';
+            }
+        });
+        Events.on(engine, 'afterUpdate', ({ timestamp }) => {
+            for (let index = 0; index < dropped; index++) {
+                const { sticker, body, width, height } = pieces[index];
+                const x = body.position.x - width / 2;
+                const y = body.position.y - height / 2;
+                sticker.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) rotate(' + body.angle.toFixed(4) + 'rad)';
+            }
+            if (timestamp >= 8000 || (dropped === pieces.length && pieces.every(({ body }) => body.isSleeping))) {
+                Runner.stop(runner);
+            }
+        });
+        Runner.run(runner, engine);
+    }
+
+    reducedMotion.addEventListener('change', () => { if (panel.open) dropStickers(); });
+    if ('ResizeObserver' in window) {
+        new ResizeObserver(() => {
+            if (panel.open && !closing && !reduced() &&
+                (stageWidth !== stickerStage.clientWidth || stageHeight !== stickerStage.clientHeight)) dropStickers();
+        }).observe(stickerStage);
+    }
     trigger.addEventListener('click', () => {
         if (panel.open) return;
         closing = false;
         panel.showModal();
         panel.scrollTop = 0;
+        dropStickers();
         if (!reduced()) {
             motion = panel.animate([
                 { transform: 'translateY(-100%)', offset: 0 },
@@ -359,7 +446,12 @@
         await closeContact();
         document.querySelector('#hero').scrollIntoView({ behavior: reduced() ? 'instant' : 'smooth' });
     });
-    panel.addEventListener('close', () => { motion?.cancel(); closing = false; trigger.focus({ preventScroll: true }); });
+    panel.addEventListener('close', () => {
+        resetStickers();
+        motion?.cancel();
+        closing = false;
+        trigger.focus({ preventScroll: true });
+    });
 })();
 
 (() => {
